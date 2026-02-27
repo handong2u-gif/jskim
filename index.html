@@ -1,11 +1,1205 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>jskim</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOODEX JAPAN 2026 | GTEP 요원 업무 가이드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Oswald:wght@400;500;600;700&family=Bebas+Neue&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #6B3FA0;
+            --primary-orange: #F26522;
+            --dark-bg: #FFFFFF;
+            --card-bg: #F8F9FA;
+            --border-color: #E5E7EB;
+            --text-primary: #111827;
+            --text-secondary: rgba(17, 24, 39, 0.7);
+            --text-muted: rgba(17, 24, 39, 0.5);
+            --accent-gradient: linear-gradient(135deg, #6B3FA0 0%, #F26522 100%);
+            --danger: #dc3545;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #FFFFFF;
+            color: var(--text-primary);
+            line-height: 1.8;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo-area span {
+            color: var(--primary-orange);
+            margin-left: 5px;
+        }
+
+        .doc-badge {
+            padding: 6px 14px;
+            background: rgba(242, 101, 34, 0.1);
+            border: 1px solid rgba(242, 101, 34, 0.3);
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--primary-orange);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 160px 60px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .hero-tag .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(48px, 6vw, 80px);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 .highlight {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin-bottom: 50px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .meta-item .label {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .meta-item .value {
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            color: var(--primary-orange);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 60px;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-3px);
+        }
+
+        .info-card h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary-purple);
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .info-card li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--primary-orange);
+        }
+
+        /* Table */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .custom-table thead {
+            background: var(--accent-gradient);
+            color: white;
+        }
+
+        .custom-table th {
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .custom-table td {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        .custom-table tbody tr:hover {
+            background: var(--card-bg);
+        }
+
+        /* Checklist */
+        .checklist {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .checklist h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--primary-purple);
+        }
+
+        .checklist ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+            color: var(--primary-orange);
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: rgba(242, 101, 34, 0.05);
+            border-left: 4px solid var(--primary-orange);
+            border-radius: 8px;
+            padding: 20px 25px;
+            margin: 25px 0;
+        }
+
+        .alert-box strong {
+            color: var(--primary-orange);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 3px;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px 60px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            text-align: right;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+
+            .header,
+            .hero,
+            .section {
+                padding-left: 40px;
+                padding-right: 40px;
+            }
+
+            .hero h1 {
+                font-size: clamp(36px, 5vw, 60px);
+            }
+
+            .section-title {
+                font-size: clamp(28px, 3.5vw, 40px);
+            }
+
+            .comparison-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 16px;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .logo-area {
+                font-size: 18px;
+            }
+
+            .doc-badge {
+                font-size: 10px;
+                padding: 4px 10px;
+                letter-spacing: 0.5px;
+            }
+
+            .hero,
+            .section {
+                padding-left: 16px;
+                padding-right: 16px;
+                padding-top: 50px;
+                padding-bottom: 50px;
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+
+            .hero h1 {
+                font-size: clamp(26px, 8vw, 44px);
+            }
+
+            .hero-desc {
+                font-size: 15px;
+                margin-bottom: 30px;
+            }
+
+            .hero-meta {
+                gap: 16px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .meta-item .value {
+                font-size: 15px;
+            }
+
+            .section-title {
+                font-size: clamp(22px, 6vw, 34px);
+            }
+
+            .section-desc {
+                font-size: 14px;
+                margin-bottom: 30px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .info-card {
+                padding: 18px 16px;
+            }
+
+            .info-card h3 {
+                font-size: 17px;
+            }
+
+            .info-card li {
+                font-size: 13px;
+                padding: 7px 0 7px 20px;
+            }
+
+            .custom-table {
+                font-size: 12px;
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .custom-table th,
+            .custom-table td {
+                padding: 10px 10px;
+                min-width: 90px;
+                white-space: nowrap;
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .alert-box {
+                padding: 14px 16px;
+                font-size: 13px;
+            }
+
+            .alert-box strong {
+                font-size: 14px;
+            }
+
+            .checklist {
+                padding: 16px;
+            }
+
+            .checklist h4 {
+                font-size: 16px;
+                margin-bottom: 14px;
+            }
+
+            .checklist li {
+                font-size: 13px;
+                padding: 10px 0 10px 32px;
+            }
+
+            .badge {
+                font-size: 11px;
+                padding: 3px 9px;
+            }
+
+            /* 전화번호 클릭 편의 */
+            a[href^="tel"] {
+                display: inline-block;
+                padding: 6px 12px;
+                background: rgba(242, 101, 34, 0.08);
+                border-radius: 8px;
+                color: var(--primary-orange);
+                text-decoration: none;
+                font-weight: 600;
+                margin-top: 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 10px 15px;
+            }
+
+            .logo-area {
+                font-size: 18px;
+            }
+
+            .doc-badge {
+                font-size: 9px;
+                padding: 4px 10px;
+            }
+
+            .hero,
+            .section {
+                padding-left: 15px;
+                padding-right: 15px;
+                padding-top: 40px;
+                padding-bottom: 40px;
+            }
+
+            .hero h1 {
+                font-size: clamp(24px, 10vw, 36px);
+            }
+
+            .hero-desc {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: clamp(20px, 7vw, 28px);
+            }
+
+            .section-desc {
+                font-size: 14px;
+            }
+
+            .custom-table {
+                font-size: 11px;
+            }
+
+            .custom-table th,
+            .custom-table td {
+                padding: 8px 6px;
+                min-width: 80px;
+            }
+
+            .badge {
+                font-size: 10px;
+                padding: 3px 8px;
+            }
+        }
+
+        @media print {
+            .header {
+                position: relative;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <h1>Hello, jskim!</h1>
+
+    <header class="header">
+        <div class="logo-area">BIODOT <span>JAPAN</span></div>
+        <div class="nav-links">
+            <span class="doc-badge">OPERATION GUIDE</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-tag"><span class="dot"></span>GTEP TRAINING DOCUMENT</div>
+        <h1>🇯🇵 FOODEX JAPAN 2026<br><span class="highlight">GTEP 요원 업무 가이드</span></h1>
+        <p class="hero-desc">
+            인제대학교 GTEP 요원(박준우, 박용빈)을 위한 일본 푸덱스 박람회 현장 운영 매뉴얼.
+            부스 운영부터 바이어 응대, 데이터 관리까지 모든 필수 업무를 완벽하게 안내합니다.
+        </p>
+        <div class="hero-meta">
+            <div class="meta-item"><span class="label">EVENT</span><span class="value">FOODEX JAPAN 2026</span></div>
+            <div class="meta-item"><span class="label">PERIOD</span><span class="value">2026.03.10 - 03.13</span></div>
+            <div class="meta-item"><span class="label">LOCATION</span><span class="value">도쿄 빅사이트 동 5홀</span></div>
+            <div class="meta-item"><span class="label">BOOTH</span><span class="value">한국관 A-12</span></div>
+            <div class="meta-item"><span class="label">AUTHOR</span><span class="value">바이오닷</span></div>
+            <div class="meta-item"><span class="label">STAFF</span><span class="value">GTEP 2명 + 통역사 1명</span></div>
+        </div>
+    </section>
+
+    <!-- 01. 기본 정보 -->
+    <section class="section">
+        <div class="section-number">01</div>
+        <h2 class="section-title">기본 정보</h2>
+        <p class="section-desc">전시회 일정, 근무 시간, 조직 구성 등 현장 운영을 위한 핵심 정보입니다.</p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📅 전시회 개요</h3>
+                <ul>
+                    <li><strong>행사명:</strong> FOODEX JAPAN 2026</li>
+                    <li><strong>장소:</strong> 도쿄 빅사이트 (Tokyo Big Sight) 동 5홀</li>
+                    <li><strong>부스 위치:</strong> 한국관 A-12</li>
+                    <li><strong>참가 형태:</strong> aT 주관 한국관 내 부스</li>
+                    <li><strong>전시 기간:</strong> 2026년 3월 10일(화) ~ 13일(금)</li>
+                    <li><strong>운영 시간:</strong> 10:00~17:00 (마지막 날 16:30)</li>
+                    <li><strong>사전 세팅:</strong> 3월 9일(월) 부스 세팅</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>⏰ 근무 시간</h3>
+                <ul>
+                    <li><strong>출입 가능:</strong> 09:00부터 (예상)</li>
+                    <li><strong>권장 출근:</strong> 09:00 (개장 1시간 전)</li>
+                    <li><strong>근무 형태:</strong> 전일 근무 (교대 없음)</li>
+                    <li><strong>점심시간:</strong> 12시 전후 교대 식사</li>
+                    <li><strong>⚠️ 부스는 항시 1명 이상 상주 필수</strong></li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>👥 GTEP 요원 역량</h3>
+                <ul>
+                    <li><strong>박준우:</strong> JLPT N1, TOEIC 755</li>
+                    <li>비즈니스 일본어, 일본 방문단 안내 경험</li>
+                    <li><strong>박용빈:</strong> 토익스피킹 IH (140점)</li>
+                    <li>비즈니스 영어 유창, 높은 회복탄력성</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>📞 연락 체계</h3>
+                <ul>
+                    <li><strong>박람회 이전 질문:</strong> 김지성 책임</li>
+                    <li><strong>현장 긴급 상황:</strong> 한현진 대표</li>
+                    <li><strong>사전 교육:</strong> 2026년 2월 19일(목) 화상미팅</li>
+                    <li><strong>통역 지원:</strong> 전문 통역사 1명 상주</li>
+                </ul>
+            </div>
+        </div>
+
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>이름</th>
+                    <th>직책</th>
+                    <th>역할</th>
+                    <th>참석 일정</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>한현진</strong></td>
+                    <td>대표</td>
+                    <td>박람회 전체 주관, 현장 총괄</td>
+                    <td>전일 참석 (3/9~3/13)</td>
+                </tr>
+                <tr>
+                    <td><strong>김지성</strong></td>
+                    <td>책임</td>
+                    <td>박람회 주관, 바이어 응대</td>
+                    <td>전일~1일차 (3/9~3/10)</td>
+                </tr>
+                <tr>
+                    <td><strong>박준우</strong></td>
+                    <td>GTEP 요원</td>
+                    <td>일본어 통역, 부스 운영, 바이어 응대</td>
+                    <td>전일 참석</td>
+                </tr>
+                <tr>
+                    <td><strong>박용빈</strong></td>
+                    <td>GTEP 요원</td>
+                    <td>영어 통역, 부스 운영, 바이어 응대</td>
+                    <td>전일 참석</td>
+                </tr>
+                <tr>
+                    <td><strong>전문 통역사</strong></td>
+                    <td>통역사</td>
+                    <td>바이어 통역, 상담일지 작성 지원</td>
+                    <td>전일 참석</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 02. 부스 운영 -->
+    <section class="section" style="background: var(--card-bg);">
+        <div class="section-number">02</div>
+        <h2 class="section-title">부스 운영 및 환경 관리</h2>
+        <p class="section-desc">개장 전 준비부터 폐장 후 정리까지, 일일 운영 루틴을 완벽하게 숙지하세요.</p>
+
+        <div class="checklist">
+            <h4>✅ 개장 전 준비 (09:00~10:00)</h4>
+            <ul>
+                <li>부스 청결 상태 점검</li>
+                <li>제품 진열 확인 및 정리 (시니어/키즈 제품)</li>
+                <li>홍보물 비치 확인 (카탈로그, 명함, OEM/ODM PDF)</li>
+                <li>시식 제품 준비 및 재고 확인</li>
+                <li>소모품 체크 (컵, 스푼, 냅킨, 쓰레기봉투)</li>
+                <li>상담일지 및 필기구 준비</li>
+            </ul>
+        </div>
+
+        <div class="alert-box">
+            <strong>⚠️ 시식 관리 (GTEP 요원 담당)</strong>
+            재고 모니터링: 시식 제품 및 소모품 수량 수시 체크<br>
+            위생 관리: 시식 공간 청결 유지, 사용한 컵/스푼 즉시 정리<br>
+            보충 요청: 재고 부족 시 한현진 대표에게 즉시 보고<br>
+            ※ 전체 수량 관리는 본사 직원, 재고 체크는 GTEP 요원
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🍽️ 시식 제품</h3>
+                <ul>
+                    <li>관절N칼슘부스팅젤리</li>
+                    <li>키즈튼튼 녹용칼슘스틱</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>👴 시니어 타깃 제품</h3>
+                <ul>
+                    <li>관절N칼슘부스팅젤리</li>
+                    <li>한동녹용 더한 흑도라지청</li>
+                    <li>침향환</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>👶 키즈 타깃 제품</h3>
+                <ul>
+                    <li>한동 키즈튼튼 녹용칼슘스틱</li>
+                    <li>한동 키즈튼튼 맑은숨 녹용</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h4>🌙 폐장 후 정리 (17:00 이후)</h4>
+            <ul>
+                <li>시식 제품 및 소모품 정리</li>
+                <li>제품 및 홍보물 정돈</li>
+                <li>부스 청소 및 쓰레기 처리</li>
+                <li>당일 상담일지 및 명함 정리</li>
+                <li>익일 준비 사항 확인</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 03. 바이어 응대 -->
+    <section class="section">
+        <div class="section-number">03</div>
+        <h2 class="section-title">바이어 응대 및 모객</h2>
+        <p class="section-desc">타깃별 소구 포인트와 언어별 역할 분담으로 효과적인 바이어 응대를 실현합니다.</p>
+
+        <div class="alert-box">
+            <strong>🎯 목표</strong>
+            지나가는 방문객의 발길을 멈추게 하고 부스 안으로 유입시키기!
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🇯🇵 일본어 모객 멘트 (박준우)</h3>
+                <ul>
+                    <li>いらっしゃいませ！</li>
+                    <li>ニュージーランド産の鹿茸を使った健康食品です</li>
+                    <li>試食いかがですか？</li>
+                    <li>お子様向けの成長サポート製品もございます</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🇬🇧 영어 모객 멘트 (박용빈)</h3>
+                <ul>
+                    <li>Hello! Would you like to try our premium deer antler products?</li>
+                    <li>We offer both finished products and OEM/ODM services</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3
+            style="font-family: 'Oswald', sans-serif; font-size: 28px; margin: 50px 0 30px; color: var(--primary-purple);">
+            타깃별 제품 소구 포인트</h3>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>👴 시니어 타깃</h3>
+                <ul>
+                    <li><span class="badge badge-success">✅ 녹각 유래 천연 칼슘</span> 흡수율이 높은 자연 유래</li>
+                    <li><span class="badge badge-success">✅ 관절 건강 강화</span> 녹용/녹각의 관절 보호 효능</li>
+                    <li><span class="badge badge-success">✅ 바이오닷 직접 제조</span> 원료 수급부터 생산까지 일관 관리</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>👶 키즈 타깃</h3>
+                <ul>
+                    <li><span class="badge badge-success">✅ 녹용 유래 성분</span> 성장 발달 지원</li>
+                    <li><span class="badge badge-success">✅ 어린이 맞춤 제형</span> 아이들이 좋아하는 요구르트맛 젤리 / 딸기&매실맛 주스</li>
+                    <li><span class="badge badge-success">✅ 안전한 원료</span> 뉴질랜드/러시아산 프리미엄 녹용</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🏭 OEM/ODM 바이어</h3>
+                <ul>
+                    <li><span class="badge badge-success">✅ 바이오닷 = 제조사</span> 중간 유통 없이 직접 공급</li>
+                    <li><span class="badge badge-success">✅ 원료 경쟁력</span> 뉴질랜드/러시아산 녹용 직수입</li>
+                    <li><span class="badge badge-success">✅ 맞춤 생산 가능</span> 바이어 요구사항 반영</li>
+                </ul>
+            </div>
+        </div>
+
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>상황</th>
+                    <th>담당</th>
+                    <th>협업 방식</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>일본 바이어</td>
+                    <td><strong>박준우</strong> (주도)</td>
+                    <td>박용빈 보조</td>
+                </tr>
+                <tr>
+                    <td>영어권 바이어</td>
+                    <td><strong>박용빈</strong> (주도)</td>
+                    <td>박준우 보조</td>
+                </tr>
+                <tr>
+                    <td>전문 질문 발생 시</td>
+                    <td>본사 직원 연결</td>
+                    <td>통역사/요원 통역 지원</td>
+                </tr>
+                <tr>
+                    <td>다국어 바이어</td>
+                    <td>영어로 1차 소통 (박용빈)</td>
+                    <td>필요 시 본사 연결</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 04. 데이터 수집 -->
+    <section class="section" style="background: var(--card-bg);">
+        <div class="section-number">04</div>
+        <h2 class="section-title">데이터 수집 및 바이어 관리</h2>
+        <p class="section-desc">상담일지 작성부터 바이어 등급 분류까지, 체계적인 데이터 관리 프로세스입니다.</p>
+
+        <div class="alert-box">
+            <strong>⚠️ 핵심 포인트</strong>
+            녹용 함유 제품은 일본 수입 시 <strong>신고 절차 필수</strong><br>
+            → <strong>수입 신고 의지</strong>가 있는 바이어가 최우선!
+        </div>
+
+        <h3
+            style="font-family: 'Oswald', sans-serif; font-size: 28px; margin: 50px 0 30px; color: var(--primary-purple);">
+            바이어 등급 분류 기준</h3>
+
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>등급</th>
+                    <th>기준</th>
+                    <th>조치 사항</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-danger">🔴 A등급</span></td>
+                    <td>
+                        • 즉시 수입 의향 명확히 표명<br>
+                        • 녹용 제품 수입 신고 절차 이해 및 진행 의지<br>
+                        • 구체적 물량/가격/납기 문의<br>
+                        • 샘플 요청 + 계약 논의
+                    </td>
+                    <td><strong>즉시 본사 직원 연결</strong><br>(한현진 대표)</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-warning">🟡 B등급</span></td>
+                    <td>
+                        • 제품에 관심 있으나 즉시 결정 어려움<br>
+                        • OEM/ODM 가능성 타진 중<br>
+                        • 샘플 요청 또는 추가 자료 요청<br>
+                        • 수입 절차 확인 중
+                    </td>
+                    <td>상세 상담일지 작성<br>자료 제공 후 follow-up</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">⚪ C등급</span></td>
+                    <td>
+                        • 단순 정보 수집 목적<br>
+                        • 경쟁사 비교 목적<br>
+                        • 구체적 수입 계획 없음
+                    </td>
+                    <td>간단히 기록<br>홍보 자료 제공</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="checklist">
+            <h4>📝 A등급 바이어 발견 시 즉시 행동</h4>
+            <ul>
+                <li>상담 중 "수입 신고 진행 의지" 확인</li>
+                <li>"잠시만 기다려 주세요, 담당자를 모시겠습니다" 안내</li>
+                <li><strong>한현진 대표</strong>에게 즉시 연결</li>
+                <li>요원은 통역 지원 역할로 전환</li>
+                <li>상담 후 A등급으로 상담일지 작성</li>
+            </ul>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📋 상담일지 작성</h3>
+                <ul>
+                    <li><strong>양식:</strong> aT 제공 공식 양식 사용</li>
+                    <li><strong>작성 시점:</strong> 상담 직후 즉시 기록</li>
+                    <li>바이어명, 회사명, 국가, 연락처</li>
+                    <li>관심 제품, 상담 내용 요약</li>
+                    <li><strong>바이어 등급 (A/B/C)</strong></li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>💼 명함 관리</h3>
+                <ul>
+                    <li><strong>수수 매너:</strong> 반드시 두 손으로 주고받기</li>
+                    <li><strong>즉시 확인:</strong> 회사명/이름 확인 후 보관</li>
+                    <li><strong>분류 보관:</strong> 상담일지 번호와 매칭</li>
+                    <li>예: 상담일지 #5 → 명함 뒷면에 "#5" 메모</li>
+                    <li><strong>보안:</strong> 전용 케이스에 보관</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. 현장 에티켓 -->
+    <section class="section">
+        <div class="section-number">05</div>
+        <h2 class="section-title">현장 에티켓 및 주의사항</h2>
+        <p class="section-desc">전문성 유지, 일본 비즈니스 예절, 정확한 정보 전달 원칙을 준수하세요.</p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>✅ 전문성 유지</h3>
+                <ul>
+                    <li>❌ 부스 내 사적 잡담 금지</li>
+                    <li>❌ 핸드폰 사용 자제 (긴급 연락 외)</li>
+                    <li>✅ 항상 바이어를 맞이할 준비된 자세</li>
+                    <li>✅ 방문객이 없을 때도 업무 수행</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🇯🇵 일본 비즈니스 예절</h3>
+                <ul>
+                    <li>✅ 명함은 반드시 <strong>두 손</strong>으로 주고받기</li>
+                    <li>✅ 받은 명함 즉시 내용 확인 후 보관</li>
+                    <li>❌ 명함을 바로 주머니에 넣지 않기</li>
+                    <li>✅ 정중한 인사: いらっしゃいませ</li>
+                    <li>✅ 감사 인사: ありがとうございました</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>✅ 즉시 답변 가능</h3>
+                <ul>
+                    <li>제품 기본 정보 (원료, 타깃층, 맛/형태)</li>
+                    <li>시식 제품 안내</li>
+                    <li>OEM/ODM 가능 여부</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>❌ 본사 확인 필수</h3>
+                <ul>
+                    <li>구체적인 단가 및 MOQ</li>
+                    <li>통관 절차 및 인증 서류</li>
+                    <li>납기 및 생산 일정</li>
+                    <li>계약 조건 및 결제 방식</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="alert-box">
+            <strong>⚠️ 불확실한 정보 전달은 회사 신뢰도 하락!</strong><br>
+            대응 방법: "정확한 정보는 담당자에게 확인 후 안내드리겠습니다" → 한현진 대표 연결
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>👔 복장 및 용모</h3>
+                <ul>
+                    <li>✅ 단정한 복장 (비즈니스 캐주얼 이상)</li>
+                    <li>✅ 깔끔한 헤어스타일 및 청결한 외모</li>
+                    <li>✅ 명찰 착용 (제공 시)</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>🔒 보안 준수</h3>
+                <ul>
+                    <li>상담일지 및 명함은 외부 유출 금지</li>
+                    <li>부스 이탈 시 중요 서류 잠금 보관</li>
+                    <li>바이어 정보 SNS 게시 절대 금지</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06. 긴급 상황 대응 -->
+    <section class="section" style="background: var(--card-bg);">
+        <div class="section-number">06</div>
+        <h2 class="section-title">긴급 상황 대응</h2>
+        <p class="section-desc">현장에서 발생할 수 있는 다양한 상황에 대한 대응 매뉴얼입니다.</p>
+
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>상황</th>
+                    <th>대응 방법</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>제품 전문 질문 (성분, 인증, 통관 등)</td>
+                    <td>한현진 대표 즉시 연결</td>
+                </tr>
+                <tr>
+                    <td>시식 제품 부족</td>
+                    <td>한현진 대표에게 보충 요청</td>
+                </tr>
+                <tr>
+                    <td>언어 소통 어려움 (일/영 외)</td>
+                    <td>영어로 1차 시도 → 본사 연결</td>
+                </tr>
+                <tr>
+                    <td>바이어 컴플레인 발생</td>
+                    <td>침착하게 경청 → 한현진 대표 즉시 연결</td>
+                </tr>
+                <tr>
+                    <td>개인 건강 문제</td>
+                    <td>즉시 본사 직원에게 알리고 교대</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="alert-box">
+            <strong>📞 비상 연락망</strong><br>
+            현장 총괄: 한현진 대표 &nbsp;<a href="tel:01063352656"
+                style="color: var(--primary-orange); font-weight:700; text-decoration:none;">010-6335-2656</a><br>
+            사전 질문: 김지성 책임 &nbsp;<a href="tel:01047903347"
+                style="color: var(--primary-orange); font-weight:700; text-decoration:none;">010-4790-3347</a>
+        </div>
+    </section>
+
+    <!-- 07. 일일 체크리스트 -->
+    <section class="section">
+        <div class="section-number">07</div>
+        <h2 class="section-title">일일 체크리스트</h2>
+        <p class="section-desc">매일 반복되는 필수 업무를 체크리스트로 관리하여 누락을 방지하세요.</p>
+
+        <div class="checklist">
+            <h4>🌅 출근 시 (09:00)</h4>
+            <ul>
+                <li>부스 청결 점검</li>
+                <li>제품 진열 확인</li>
+                <li>시식 제품 및 소모품 재고 확인</li>
+                <li>홍보물 및 상담일지 준비</li>
+                <li>당일 컨디션 및 복장 점검</li>
+            </ul>
+        </div>
+
+        <div class="checklist">
+            <h4>☀️ 운영 중 (10:00~17:00)</h4>
+            <ul>
+                <li>적극적 모객 활동</li>
+                <li>시식 공간 위생 관리</li>
+                <li>상담 후 즉시 상담일지 작성</li>
+                <li>명함 분류 및 보관</li>
+                <li>A등급 바이어 발견 시 즉시 본사 연결</li>
+                <li>재고 부족 시 즉시 보고</li>
+            </ul>
+        </div>
+
+        <div class="checklist">
+            <h4>🌙 퇴근 전 (17:00 이후)</h4>
+            <ul>
+                <li>부스 정리 및 청소</li>
+                <li>당일 상담일지 정리</li>
+                <li>명함 분류 및 보관 확인</li>
+                <li>익일 준비 사항 점검</li>
+                <li>본사 직원에게 당일 보고</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 08. 마인드셋 -->
+    <section class="section" style="background: var(--card-bg);">
+        <div class="section-number">08</div>
+        <h2 class="section-title">성공적인 박람회를 위한 마인드셋</h2>
+        <p class="section-desc">GTEP 요원으로서의 역할과 핵심 가치를 명심하세요.</p>
+
+        <div class="alert-box" style="background: rgba(107, 63, 160, 0.05); border-left-color: var(--primary-purple);">
+            <strong style="color: var(--primary-purple); font-size: 20px;">GTEP 요원의 역할</strong><br>
+            "있으면 좋은 인력"이 아니라<br>
+            <strong style="font-size: 24px; color: var(--primary-orange);">"없으면 현장이 불편해지는 인력"</strong>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>1️⃣ 책임감</h3>
+                <p>바이오닷의 얼굴로서 브랜드 이미지를 대표합니다.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>2️⃣ 적극성</h3>
+                <p>지나가는 바이어도 놓치지 않는 모객 활동을 펼칩니다.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>3️⃣ 정확성</h3>
+                <p>불확실한 정보는 절대 전달하지 않습니다.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>4️⃣ 협업</h3>
+                <p>본사 직원 및 동료 요원과 긴밀하게 소통합니다.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>5️⃣ 성실성</h3>
+                <p>4일간 한결같은 태도와 에너지를 유지합니다.</p>
+            </div>
+        </div>
+
+        <div class="alert-box"
+            style="background: rgba(242, 101, 34, 0.05); border-left-color: var(--primary-orange); text-align: center; padding: 40px;">
+            <strong style="font-size: 28px; color: var(--primary-orange);">🎯 목표</strong><br>
+            <p style="font-size: 20px; margin-top: 20px; color: var(--text-primary);">
+                녹용 제품 수입 의지가 확실한 <strong>A등급 바이어 발굴!</strong>
+            </p>
+            <p style="font-size: 32px; margin-top: 20px; font-family: 'Oswald', sans-serif;">
+                🇯🇵 <strong>화이팅!</strong>
+            </p>
+            <p style="font-size: 16px; margin-top: 10px; color: var(--text-secondary);">
+                여러분의 열정과 전문성으로 FOODEX JAPAN 2026을 성공적으로!
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div
+            style="font-family: 'Oswald', sans-serif; font-size: 24px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px;">
+            BIODOT <span style="color: var(--primary-orange);">JAPAN</span>
+        </div>
+        <p>FOODEX JAPAN 2026 · GTEP Operation Guide</p>
+        <p style="margin-top: 5px;">작성일: 2026년 2월 13일 · 작성자: 바이오닷</p>
+        <p style="margin-top: 5px;">대상: 인제대학교 GTEP 요원 (박준우, 박용빈)</p>
+        <p style="margin-top: 15px;">© 2026 BIODOT. All rights reserved.</p>
+    </footer>
+
 </body>
+
 </html>
